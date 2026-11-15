@@ -318,6 +318,7 @@ h1 em { font-style: normal; font-size: 0.69em; }
 }
 
 .counter__cell {
+  position: relative;
   padding: clamp(0.9rem, 1.9vw, 1.25rem) 0.35rem clamp(0.8rem, 1.6vw, 1.05rem);
   border: 1px solid rgba(86, 61, 68, 0.39);
   border-radius: clamp(0.8rem, 1.4vw, 1.25rem);
@@ -325,6 +326,26 @@ h1 em { font-style: normal; font-size: 0.69em; }
   overflow: hidden;
   transition: border-color 300ms ease, background-color 300ms ease, transform 300ms ease;
 }
+
+.counter__cell::before {
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(115deg, #a77c86, #fff5e9 35%, var(--gold) 60%, #a77c86);
+  content: "";
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.3;
+  animation: counter-border-shimmer 4.5s ease-in-out infinite;
+}
+
+.counter__cell:nth-child(2)::before { animation-delay: 0.45s; }
+.counter__cell:nth-child(3)::before { animation-delay: 0.9s; }
+.counter__cell:nth-child(4)::before { animation-delay: 1.35s; }
 
 .counter__cell:hover {
   border-color: rgba(86, 61, 68, 0.58);
@@ -335,10 +356,17 @@ h1 em { font-style: normal; font-size: 0.69em; }
 .counter strong {
   display: block;
   color: var(--plum);
+  font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(2rem, 4vw, 3.1rem);
-  font-weight: 500;
-  line-height: 0.9;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
   font-variant-numeric: tabular-nums;
+}
+
+@keyframes counter-border-shimmer {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
 }
 
 .counter strong.is-ticking {
