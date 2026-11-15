@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Свадебное приглашение Анны и Ивана" />
+    <meta name="theme-color" content="#8d6875" />
+    <title>Анна и Иван - свадебное приглашение</title>
+    <link rel="preload" href="./assets/nicoletta-script.otf" as="font" type="font/otf" crossorigin />
+    <link rel="preload" href="./assets/cormorant-garamond-500.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main>
+      <section class="hero" id="invitation" aria-labelledby="couple-names">
+        <img
+          class="hero__landscape"
+          src="./assets/lake-como-sunset.png"
+          width="1774"
+          height="887"
+          alt="Закат над озером Комо"
+        />
+
+        <nav class="site-nav" aria-label="Навигация по приглашению">
+          <a href="#invitation" aria-current="page">Главная</a>
+          <span class="site-nav__separator" aria-hidden="true">·</span>
+          <a href="#details">Детали</a>
+          <span class="site-nav__separator" aria-hidden="true">·</span>
+          <a href="#program">Программа</a>
+          <span class="site-nav__separator" aria-hidden="true">·</span>
+          <a href="#rsvp">RSVP</a>
+        </nav>
+
+        <div class="hero__content">
+          <p class="hero__kicker">Приглашение<br />на свадьбу</p>
+          <div class="ornament" aria-hidden="true"><span></span><i class="ornament__star"></i><span></span></div>
+          <h1 id="couple-names">Анна <em>&amp;</em> Иван</h1>
+          <p class="hero__message">Мы приглашаем вас разделить<br />с нами особенный день</p>
+          <time class="hero__date" datetime="2027-07-20">20 июля 2027</time>
+          <button class="scroll-button" type="button" data-scroll-to="details" aria-label="Перейти к деталям торжества">
+            <span aria-hidden="true">↓</span>
+          </button>
+        </div>
+
+        <svg class="hero__wave" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="hero-wave-gradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#efd5d7" />
+              <stop offset="0.32" stop-color="#f4dedd" />
+              <stop offset="0.68" stop-color="#f8e5e1" />
+              <stop offset="1" stop-color="#f8e9e4" />
+            </linearGradient>
+          </defs>
+          <path d="M0 205C0 205 300 155 720 155C1140 155 1440 205 1440 205V220H0Z" fill="url(#hero-wave-gradient)" />
+        </svg>
+
+        <div class="hero__wave-content">
+          <h2 id="countdown-title">До торжества</h2>
+          <div class="ornament ornament--dark" aria-hidden="true"><span></span><i class="ornament__star"></i><span></span></div>
+        </div>
+
+        <img
+          class="hero__flowers hero__flowers--bottom"
+          src="./assets/rose-bouquet.png"
+          width="1536"
+          height="1024"
+          alt=""
+          aria-hidden="true"
+        />
+      </section>
+
+      <section class="countdown" id="details" aria-labelledby="countdown-title" data-wedding-date="2027-07-20T16:00:00+02:00">
+        <div class="countdown__inner">
+          <div class="counter" aria-label="Обратный отсчёт до свадьбы">
+            <div class="counter__cell"><strong data-unit="days">00</strong><span>дней</span></div>
+            <div class="counter__cell"><strong data-unit="hours">00</strong><span>часов</span></div>
+            <div class="counter__cell"><strong data-unit="minutes">00</strong><span>минут</span></div>
+            <div class="counter__cell"><strong data-unit="seconds">00</strong><span>секунд</span></div>
+          </div>
+          <p class="countdown__status" data-countdown-status role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="event-details" aria-label="Детали торжества">
+          <article class="event-detail">
+            <p class="event-detail__label">Место</p>
+            <p class="event-detail__text">Вилла del Lago<br />озеро Комо</p>
+          </article>
+          <article class="event-detail">
+            <p class="event-detail__label">Программа</p>
+            <p class="event-detail__text">Расписание<br />нашего дня</p>
+          </article>
+          <article class="event-detail">
+            <p class="event-detail__label">Дресс-код</p>
+            <p class="event-detail__text">Рекомендации<br />по стилю</p>
+          </article>
+          <article class="event-detail" id="rsvp">
+            <p class="event-detail__label">Пожелания</p>
+            <p class="event-detail__text">Что нам будет<br />приятно</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="story" id="story" aria-labelledby="story-title">
+        <img
+          class="story__image"
+          src="./assets/our-story.png"
+          width="1536"
+          height="1024"
+          alt="Анна и Иван у озера Комо на закате"
+        />
+        <div class="story__intro">
+          <h2 id="story-title">Наша история</h2>
+          <div class="ornament ornament--story" aria-hidden="true"><span></span><i class="ornament__star"></i><span></span></div>
+          <p class="story__lead">Несколько важных моментов, которые привели нас к этому дню</p>
+          <button class="story__link" type="button" data-open-story aria-haspopup="dialog">Читать историю <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section class="program" id="program" aria-labelledby="program-title">
+        <svg class="program__wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 76 C230 9 477 6 710 48 S1148 84 1440 29 V100 H0 Z" />
+        </svg>
+        <div class="program__inner">
+          <h2 id="program-title">Программа дня</h2>
+          <ol class="program__timeline">
+            <li>
+              <img src="./assets/champagne.svg" alt="" aria-hidden="true" />
+              <span class="program__point" aria-hidden="true"></span>
+              <time datetime="16:00">16:00</time>
+              <h3>Сбор гостей</h3>
+            </li>
+            <li>
+              <img src="./assets/rings.svg" alt="" aria-hidden="true" />
+              <span class="program__point" aria-hidden="true"></span>
+              <time datetime="17:00">17:00</time>
+              <h3>Церемония</h3>
+            </li>
+            <li>
+              <img src="./assets/banquet.svg" alt="" aria-hidden="true" />
+              <span class="program__point" aria-hidden="true"></span>
+              <time datetime="18:00">18:00</time>
+              <h3>Праздничный ужин</h3>
+            </li>
+            <li>
+              <span class="program__glyph" aria-hidden="true">♫</span>
+              <span class="program__point" aria-hidden="true"></span>
+              <time datetime="20:00">20:00</time>
+              <h3>Танцы и веселье</h3>
+            </li>
+            <li>
+              <img src="./assets/fireworks.png" alt="" aria-hidden="true" />
+              <span class="program__point" aria-hidden="true"></span>
+              <time datetime="22:00">22:00</time>
+              <h3>Завершение вечера</h3>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </main>
+    <dialog class="story-dialog" aria-labelledby="story-dialog-title" data-story-dialog>
+      <div class="story-dialog__content">
+        <button class="story-dialog__close" type="button" data-close-story aria-label="Закрыть историю">×</button>
+        <p class="story-dialog__eyebrow">Анна и Иван</p>
+        <h2 id="story-dialog-title">Наша история</h2>
+        <p class="story-dialog__lead">Три момента, с которых начался наш путь к этому дню.</p>
+        <ol class="story-dialog__moments">
+          <li><time datetime="2021-06">Июнь 2021</time><h3>Первая встреча</h3><p>Случайный разговор, который оказался совсем не случайным.</p></li>
+          <li><time datetime="2022-08">Август 2022</time><h3>Наше путешествие</h3><p>Мы открыли, как легко мечтать и смеяться вместе.</p></li>
+          <li><time datetime="2025-09">Сентябрь 2025</time><h3>Главное «да»</h3><p>И решили написать следующую главу вместе.</p></li>
+        </ol>
+      </div>
+    </dialog>
+    <script src="./script.js" defer></script>
+  </body>
+</html>

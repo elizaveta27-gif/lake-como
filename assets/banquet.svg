@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#9A7D69" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Тарелка и приборы">
+  <circle cx="32" cy="32" r="18"/><circle cx="32" cy="32" r="13"/>
+  <path d="M9 7v18m-4-18v13c0 4 2 6 4 6s4-2 4-6V7M9 26v31"/>
+  <path d="M55 7c-7 8-9 17-9 29h9V7Zm0 29v21"/>
+</svg>
