@@ -11,6 +11,18 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <div class="envelope-gate" data-envelope-gate hidden>
+      <div class="envelope-gate__scene">
+        <p class="envelope-gate__eyebrow">Вас ждёт особенный день</p>
+        <div class="envelope envelope--photo" aria-hidden="true">
+          <div class="photo-envelope__inside"></div>
+          <div class="photo-envelope__card"><span>Приглашение на свадьбу</span><strong>Анна &amp; Иван</strong><small>20 июля 2027</small></div>
+          <img class="photo-envelope__front" src="./assets/wedding-envelope-photo.png" alt="" width="1536" height="1024" />
+          <img class="photo-envelope__flap" src="./assets/wedding-envelope-photo.png" alt="" width="1536" height="1024" />
+        </div>
+        <button class="envelope-gate__button" type="button" data-open-envelope>Открыть приглашение <span aria-hidden="true">↗</span></button>
+      </div>
+    </div>
     <main>
       <section class="hero" id="invitation" aria-labelledby="couple-names">
         <img
@@ -34,9 +46,10 @@
         <div class="hero__content">
           <p class="hero__kicker">Приглашение<br />на свадьбу</p>
           <div class="ornament" aria-hidden="true"><span></span><i class="ornament__star"></i><span></span></div>
-          <h1 id="couple-names">Анна <em>&amp;</em> Иван</h1>
+          <h1 id="couple-names" tabindex="-1">Анна <em>&amp;</em> Иван</h1>
           <p class="hero__message">Мы приглашаем вас разделить<br />с нами особенный день</p>
           <time class="hero__date" datetime="2027-07-20">20 июля 2027</time>
+          <a class="hero__rsvp" href="#rsvp">Ответить на приглашение ↗</a>
           <button class="scroll-button" type="button" data-scroll-to="details" aria-label="Перейти к деталям торжества">
             <span aria-hidden="true">↓</span>
           </button>
@@ -54,11 +67,6 @@
           <path d="M0 205C0 205 300 155 720 155C1140 155 1440 205 1440 205V220H0Z" fill="url(#hero-wave-gradient)" />
         </svg>
 
-        <div class="hero__wave-content">
-          <h2 id="countdown-title">До торжества</h2>
-          <div class="ornament ornament--dark" aria-hidden="true"><span></span><i class="ornament__star"></i><span></span></div>
-        </div>
-
         <img
           class="hero__flowers hero__flowers--bottom"
           src="./assets/rose-bouquet.png"
@@ -71,6 +79,12 @@
 
       <section class="countdown" id="details" aria-labelledby="countdown-title" data-wedding-date="2027-07-20T16:00:00+02:00">
         <div class="countdown__inner">
+        <div class="hero__wave-content">
+          <h2 id="countdown-title">До торжества</h2>
+          <div class="ornament ornament--dark" aria-hidden="true"><span></span><i class="ornament__star"></i><span></span></div>
+        </div>
+
+
           <div class="counter" aria-label="Обратный отсчёт до свадьбы">
             <div class="counter__cell"><strong data-unit="days">00</strong><span>дней</span></div>
             <div class="counter__cell"><strong data-unit="hours">00</strong><span>часов</span></div>
@@ -93,7 +107,7 @@
             <p class="event-detail__label">Дресс-код</p>
             <p class="event-detail__text">Рекомендации<br />по стилю</p>
           </article>
-          <article class="event-detail" id="rsvp">
+          <article class="event-detail">
             <p class="event-detail__label">Пожелания</p>
             <p class="event-detail__text">Что нам будет<br />приятно</p>
           </article>
@@ -124,31 +138,31 @@
           <h2 id="program-title">Программа дня</h2>
           <ol class="program__timeline">
             <li>
-              <img src="./assets/champagne.svg" alt="" aria-hidden="true" />
+              <span class="program__asset" aria-hidden="true" style="--icon-url: url('./assets/champagne-glass.svg')"></span>
               <span class="program__point" aria-hidden="true"></span>
               <time datetime="16:00">16:00</time>
               <h3>Сбор гостей</h3>
             </li>
             <li>
-              <img src="./assets/rings.svg" alt="" aria-hidden="true" />
+              <span class="program__asset" aria-hidden="true" style="--icon-url: url('./assets/wedding-rings.svg')"></span>
               <span class="program__point" aria-hidden="true"></span>
               <time datetime="17:00">17:00</time>
               <h3>Церемония</h3>
             </li>
             <li>
-              <img src="./assets/banquet.svg" alt="" aria-hidden="true" />
+              <span class="program__asset" aria-hidden="true" style="--icon-url: url('./assets/banquet-plate.svg')"></span>
               <span class="program__point" aria-hidden="true"></span>
               <time datetime="18:00">18:00</time>
               <h3>Праздничный ужин</h3>
             </li>
             <li>
-              <span class="program__glyph" aria-hidden="true">♫</span>
+              <svg class="program__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 22V7l14-3v15M11 10l14-3M11 22c0 2-5 4-7 2s2-5 5-5c1 0 2 .3 2 1m14-1c0 2-5 4-7 2s2-5 5-5c1 0 2 .3 2 1"/></svg>
               <span class="program__point" aria-hidden="true"></span>
               <time datetime="20:00">20:00</time>
               <h3>Танцы и веселье</h3>
             </li>
             <li>
-              <img src="./assets/fireworks.png" alt="" aria-hidden="true" />
+              <svg class="program__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4v8m0 8v8M4 16h8m8 0h8M7.5 7.5l5.5 5.5m6 6 5.5 5.5m0-17L19 13m-6 6-5.5 5.5"/><circle cx="16" cy="16" r="2.5"/></svg>
               <span class="program__point" aria-hidden="true"></span>
               <time datetime="22:00">22:00</time>
               <h3>Завершение вечера</h3>
@@ -156,6 +170,35 @@
           </ol>
         </div>
       </section>
+
+      <section class="lake-venue lake-reveal" id="venue" aria-labelledby="venue-title">
+        <div class="lake-venue__image" role="img" aria-label="Закат над озером Комо"></div>
+        <div class="lake-venue__copy">
+          <p class="lake-kicker">Место встречи</p><h2 id="venue-title">У озера Комо</h2>
+          <div class="ornament ornament--dark" aria-hidden="true"><span></span><i class="ornament__star"></i><span></span></div>
+          <p class="lake-venue__name">Вилла del Lago</p><p>Озеро Комо, Италия</p>
+          <p class="lake-note">Точный адрес и маршрут появятся здесь, когда место будет подтверждено.</p>
+        </div>
+      </section>
+
+      <section class="lake-dress lake-reveal" id="dress-code" aria-labelledby="dress-title">
+        <p class="lake-kicker">Детали торжества</p><h2 id="dress-title">Дресс-код</h2>
+        <p>Будем рады, если в ваших образах найдётся место нежным оттенкам нашего праздника.</p>
+        <div class="lake-palette" aria-label="Палитра: молочный, пудровый, розовый и сливовый"><span></span><span></span><span></span><span></span></div>
+      </section>
+
+      <section class="lake-rsvp lake-reveal" id="rsvp" aria-labelledby="rsvp-title">
+        <p class="lake-kicker">Будем ждать вас</p><h2 id="rsvp-title">Разделите этот день с нами</h2>
+        <p>Пожалуйста, сообщите нам, сможете ли вы прийти.</p>
+        <form class="lake-rsvp__card lake-form" aria-label="Форма ответа на приглашение">
+          <fieldset><legend>Сможете ли вы присутствовать?</legend><div class="lake-form__choices"><label><input type="radio" name="attendance" value="yes"> Да, с радостью</label><label><input type="radio" name="attendance" value="no"> К сожалению, нет</label></div></fieldset>
+          <label for="lake-guest-name">Имя и фамилия</label><input id="lake-guest-name" name="name" autocomplete="name">
+          <label for="lake-guest-count">Количество гостей</label><select id="lake-guest-count" name="guests"><option value="">Выберите количество</option><option>1</option><option>2</option><option>3</option><option>4 и больше</option></select>
+          <label for="lake-comment">Пожелания или комментарий</label><textarea id="lake-comment" name="comment" rows="3"></textarea>
+          <button type="button" disabled>Отправить ответ</button><p class="lake-form__notice">Отправка ответов пока не подключена.</p>
+        </form>
+      </section>
+      <footer class="lake-footer"><span>С любовью</span><strong>Анна &amp; Иван</strong><time datetime="2027-07-20">20 июля 2027</time></footer>
     </main>
     <dialog class="story-dialog" aria-labelledby="story-dialog-title" data-story-dialog>
       <div class="story-dialog__content">

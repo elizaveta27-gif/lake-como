@@ -1,4 +1,38 @@
 (() => {
+  const gate = document.querySelector('[data-envelope-gate]');
+  const openEnvelope = document.querySelector('[data-open-envelope]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (gate && openEnvelope) {
+    gate.hidden = false;
+    document.body.classList.add('envelope-active');
+    openEnvelope.addEventListener('click', () => {
+      if (gate.classList.contains('is-opening')) return;
+      gate.classList.add('is-opening');
+      openEnvelope.disabled = true;
+      window.setTimeout(() => {
+        gate.hidden = true;
+        document.body.classList.remove('envelope-active');
+        document.querySelector('#couple-names')?.focus({ preventScroll: true });
+      }, reducedMotion.matches ? 0 : 1800);
+    });
+  }
+
+  if ('IntersectionObserver' in window && !reducedMotion.matches) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const delay = entry.target.id === 'venue' ? 1100 : 0;
+          window.setTimeout(() => entry.target.classList.add('is-revealed'), delay);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.lake-reveal').forEach((element) => {
+      element.classList.add('will-reveal');
+      revealObserver.observe(element);
+    });
+  }
+
   const countdown = document.querySelector('[data-wedding-date]');
   const scrollButton = document.querySelector('[data-scroll-to]');
   const storyButton = document.querySelector('[data-open-story]');
@@ -7,8 +41,25 @@
 
   if (scrollButton) {
     scrollButton.addEventListener('click', () => {
-      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
-      document.getElementById(scrollButton.dataset.scrollTo)?.scrollIntoView({ behavior, block: 'start' });
+      const target = document.getElementById(scrollButton.dataset.scrollTo);
+      if (!target) return;
+      if (reducedMotion.matches) { target.scrollIntoView({ behavior: 'instant', block: 'start' }); return; }
+      const start = window.scrollY;
+      const end = Math.min(start + target.getBoundingClientRect().top, document.documentElement.scrollHeight - window.innerHeight);
+      const duration = 1050;
+      let startTime;
+      let frame;
+      const cancel = () => { cancelAnimationFrame(frame); cleanup(); };
+      const cleanup = () => ['wheel', 'touchstart', 'keydown'].forEach(type => window.removeEventListener(type, cancel));
+      const step = (now) => {
+        if (startTime === undefined) startTime = now;
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = progress < 0.5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
+        window.scrollTo({ top: start + (end - start) * eased, behavior: 'instant' });
+        if (progress < 1) frame = requestAnimationFrame(step); else cleanup();
+      };
+      ['wheel', 'touchstart', 'keydown'].forEach(type => window.addEventListener(type, cancel, { passive: true, once: true }));
+      frame = requestAnimationFrame(step);
     });
   }
 
@@ -58,9 +109,6 @@
       const next = pad(value);
       if (previous[unit] !== next) {
         units[unit].textContent = next;
-        units[unit].classList.remove('is-ticking');
-        void units[unit].offsetWidth;
-        units[unit].classList.add('is-ticking');
         previous[unit] = next;
       }
     });

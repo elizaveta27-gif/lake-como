@@ -886,3 +886,132 @@ h1 em { font-style: normal; font-size: 0.69em; }
   .has-motion .program__timeline li::before { transform: scaleY(0); transform-origin: top center; }
   .has-motion .program__timeline li.is-visible::before { transform: scaleY(1); }
 }
+
+/* Envelope and the closing sections of the invitation. */
+[hidden] { display: none !important; }
+.envelope-active { overflow: hidden; }
+.envelope-gate { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: auto; padding: 2rem 1rem; color: #674956; background: radial-gradient(ellipse at 50% 35%, #fff5ec, #e8c9c8 85%); text-align: center; }
+.envelope-gate__scene { width: min(92vw, 480px); }
+.envelope-gate__eyebrow, .lake-kicker { margin: 0 0 1.5rem; color: #997681; font-size: .86rem; letter-spacing: .2em; text-transform: uppercase; }
+.envelope { position: relative; width: min(100%, 400px); height: 250px; margin: 5rem auto 2.5rem; filter: drop-shadow(0 18px 18px rgba(73, 43, 51, .18)); }
+.envelope__back, .envelope__front, .envelope__flap { position: absolute; inset: 0; }
+.envelope__back { background: #dcbab7; border: 1px solid #c49e9d; }
+.envelope__letter { position: absolute; left: 8%; right: 8%; bottom: 12px; height: 235px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; background: #fff9f0; border: 1px solid #dbc4b8; outline: 1px solid #dbc4b8; outline-offset: -10px; transition: transform .85s ease .25s; }
+.envelope__letter span, .envelope__letter small { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; }
+.envelope__letter strong { font: 400 3.4rem/1 "Nicoletta Script", cursive; }
+.envelope__front { background: #efd9d4; clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%); }
+.envelope__front::after { content: ""; position: absolute; inset: 0; background: #f6e6de; clip-path: polygon(0 100%, 50% 48%, 100% 100%); }
+.envelope__flap { z-index: 2; background: #e5c8c3; clip-path: polygon(0 0, 100% 0, 50% 58%); transform-origin: top; transition: transform .55s ease; }
+.envelope__seal { position: absolute; z-index: 3; left: 50%; top: 48%; width: 62px; height: 62px; display: grid; place-content: center; border: 2px solid #d7b5a9; border-radius: 50%; color: #fbeee4; background: #88616e; transform: translate(-50%, -50%); font-size: .95rem; transition: opacity .3s; }
+.envelope__seal span { font-size: .7em; }
+.envelope-gate__button { border: 0; border-bottom: 1px solid #9d7780; padding: .5rem .3rem; color: #674956; background: transparent; cursor: pointer; letter-spacing: .04em; }
+.envelope-gate__button:focus-visible { outline: 2px solid #674956; outline-offset: 5px; }
+.is-opening .envelope__flap { transform: scaleY(-1); }
+.is-opening .envelope__seal { opacity: 0; }
+.is-opening .envelope__letter { transform: translateY(-85px); }
+.is-opening { animation: lake-gate-away .4s .85s forwards; }
+@keyframes lake-gate-away { to { opacity: 0; } }
+.hero__rsvp { display: inline-block; margin: 1rem 0 .4rem; color: #fff9f0; text-underline-offset: .3em; }
+.lake-venue, .lake-dress, .lake-rsvp { color: #624952; text-align: center; }
+.lake-venue { display: grid; grid-template-columns: 1fr 1fr; background: #f7e6e0; }
+.lake-venue__image { min-height: 430px; background: url('./assets/lake-como-sunset.png') center / cover; }
+.lake-venue__copy { align-self: center; padding: clamp(3rem, 7vw, 7rem) 2rem; }
+.lake-venue h2, .lake-dress h2, .lake-rsvp h2 { margin: 0; font: 400 clamp(3.4rem, 6vw, 5.5rem)/1 "Nicoletta Script", cursive; }
+.lake-venue p, .lake-dress > p:not(.lake-kicker), .lake-rsvp > p:not(.lake-kicker) { font-size: 1.3rem; line-height: 1.45; }
+.lake-venue__name { margin: 1.4rem 0 .2rem; font-size: 1.65rem !important; }
+.lake-venue__name + p { margin: 0; }
+.lake-note { max-width: 25rem; margin: 1.5rem auto 0; color: #866d74; font-size: 1rem !important; }
+.lake-dress { padding: clamp(4rem, 8vw, 7rem) 1.5rem; background: #fff5ed; }
+.lake-dress > p:not(.lake-kicker) { max-width: 32rem; margin: 1.5rem auto; }
+.lake-palette { display: flex; justify-content: center; gap: 1rem; margin-top: 2rem; }
+.lake-palette span { width: clamp(50px, 10vw, 76px); aspect-ratio: 1; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(91,61,66,.1); }
+.lake-palette span:nth-child(1) { background: #f4e8db; }.lake-palette span:nth-child(2) { background: #e5c8be; }.lake-palette span:nth-child(3) { background: #c9969f; }.lake-palette span:nth-child(4) { background: #795665; }
+.lake-rsvp { padding: clamp(4rem, 8vw, 7rem) 1.5rem; background: #e9d0cd; }
+.lake-rsvp__card { max-width: 30rem; margin: 2rem auto 0; padding: 1.5rem; border: 1px solid rgba(103,73,86,.3); background: rgba(255,249,240,.55); }
+.lake-rsvp__card p { margin: .4rem auto; font-size: 1.15rem; }
+.lake-footer { display: flex; flex-direction: column; align-items: center; gap: .7rem; padding: 3rem 1rem; color: #f8e9e4; background: #795665; }
+.lake-footer span, .lake-footer time { font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; }.lake-footer strong { font: 400 3rem/1 "Nicoletta Script", cursive; }
+@media (prefers-reduced-motion: no-preference) { .lake-reveal.will-reveal { opacity: 0; translate: 0 24px; transition: opacity .8s ease, translate .8s ease; }.lake-reveal.is-revealed { opacity: 1; translate: 0 0; } }
+@media (max-width: 700px) { .lake-venue { grid-template-columns: 1fr; }.lake-venue__image { min-height: 260px; }.envelope { height: 210px; margin-top: 5rem; }.envelope__letter { height: 200px; }.envelope__letter strong { font-size: 2.8rem; } }
+@media (prefers-reduced-motion: reduce) { .envelope__letter, .envelope__flap, .envelope__seal { transition: none; }.is-opening { animation: none; } }
+
+/* Photographic envelope: keep the paper texture and wax seal intact. */
+.envelope--photo { width: min(100%, 520px); height: auto; margin: 2rem auto 1.5rem; filter: none; }
+.envelope--photo img { display: block; width: 100%; height: auto; transition: transform .85s ease, opacity .85s ease; }
+.is-opening .envelope--photo img { transform: translateY(-18px) scale(1.035); opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .envelope--photo img { transition: none; } }
+
+/* Responsive composition and photographic envelope opening. */
+.hero__landscape { height: 100%; object-fit: cover; object-position: center; }
+.hero__content { margin-top: clamp(2.2rem, 4vw, 4rem); }
+.hero__wave-content { position: static; margin: 0 auto 1.25rem; }
+.countdown { padding-top: clamp(2rem, 4vw, 3.5rem); }
+.scroll-button span { animation: arrow-drift 3s ease-in-out infinite; }
+@keyframes arrow-drift { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+.counter strong.is-ticking { animation: none; }
+.event-details { border: 1px solid rgba(160,118,125,.32); background: rgba(255,249,243,.24); box-shadow: 0 14px 38px rgba(112,76,85,.07); }
+.event-detail__label::before { content: '✧'; display: block; margin-bottom: .5rem; color: #bd9694; font-size: 1.3rem; line-height: 1; }
+.program__icon { z-index: 1; width: 3rem; height: 3rem; padding: .25rem; color: #9f7279; }
+.lake-venue .ornament__star { width: 1rem; height: 1rem; clip-path: polygon(50% 0, 58% 40%, 100% 50%, 58% 60%, 50% 100%, 42% 60%, 0 50%, 42% 40%); }
+@media (prefers-reduced-motion: no-preference) { .lake-venue .ornament__star { animation: lake-star-twinkle 3s ease-in-out infinite; } }
+@keyframes lake-star-twinkle { 0%,100% { opacity: .55; scale: .85; } 50% { opacity: 1; scale: 1.13; } }
+.lake-form { display: grid; gap: .65rem; text-align: left; }
+.lake-form fieldset { margin: 0 0 .4rem; padding: 0; border: 0; }
+.lake-form legend, .lake-form > label { margin-bottom: .25rem; font-size: 1.1rem; }
+.lake-form__choices { display: flex; flex-wrap: wrap; gap: .8rem; }
+.lake-form__choices label { flex: 1 1 10rem; padding: .75rem; border: 1px solid #c8a8a5; background: #fffaf5; }
+.lake-form > input, .lake-form select, .lake-form textarea { width: 100%; padding: .75rem; border: 1px solid #c8a8a5; border-radius: 2px; background: #fffaf5; color: #624952; font: inherit; }
+.lake-form button { padding: .9rem; border: 0; color: #fffaf5; background: #9d7d84; }
+.lake-form__notice { text-align: center; font-size: .95rem !important; }
+.envelope--photo { isolation: isolate; perspective: 1000px; }
+.envelope--photo img { position: absolute; inset: 0; }
+.envelope--photo::before { content: ''; display: block; padding-top: 66.6667%; }
+.photo-envelope__inside { position: absolute; inset: 11% 6% 9%; background: #dfc2ba; }
+.photo-envelope__card { position: absolute; z-index: 1; inset: 15% 15% 15%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; border: 1px solid #e3c9b9; background: #fffaf3; color: #795665; transition: transform 1s .4s ease; }
+.photo-envelope__card span, .photo-envelope__card small { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
+.photo-envelope__card strong { font: 400 clamp(2rem, 8vw, 3.4rem)/1 'Nicoletta Script', cursive; }
+.envelope--photo .photo-envelope__front { z-index: 2; clip-path: polygon(0 10%, 50% 61%, 100% 10%, 100% 100%, 0 100%); }
+.envelope--photo .photo-envelope__flap { z-index: 3; clip-path: polygon(0 0, 100% 0, 100% 10%, 60% 59%, 57% 72%, 43% 72%, 40% 59%, 0 10%); transform-origin: 50% 10%; transition: transform .65s ease; backface-visibility: hidden; }
+.is-opening .envelope--photo img { opacity: 1; }
+.is-opening .envelope--photo .photo-envelope__front { transform: none; }
+.is-opening .envelope--photo .photo-envelope__flap { transform: rotateX(180deg); }
+.is-opening .photo-envelope__card { transform: translateY(-42%); }
+.is-opening { animation: lake-gate-away .45s 1.4s forwards; }
+@media (max-width: 700px) { .hero__content { margin-top: 0; } .program__icon { grid-row: 1 / span 2; grid-column: 1; width: 2.5rem; height: 2.5rem; } }
+@media (prefers-reduced-motion: reduce) { .photo-envelope__card, .envelope--photo .photo-envelope__flap { transition: none; } }
+
+/* Existing Vibe icons, tinted to the invitation palette. */
+.program__asset { z-index: 1; display: block; width: 3rem; height: 3rem; background: #9f7279; -webkit-mask: var(--icon-url) center / contain no-repeat; mask: var(--icon-url) center / contain no-repeat; }
+.scroll-button span { animation: lake-arrow-smooth 4s ease-in-out infinite; will-change: transform; }
+@keyframes lake-arrow-smooth { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(2px); } }
+@media (max-width: 700px) { .program__asset { grid-row: 1 / span 2; grid-column: 1; width: 2.5rem; height: 2.5rem; } }
+@media (prefers-reduced-motion: reduce) { .scroll-button span { animation: none; } }
+
+/* Countdown ornament and RSVP select. */
+.countdown .ornament__star {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 1rem;
+  clip-path: polygon(50% 0%, 58% 40%, 100% 50%, 58% 60%, 50% 100%, 42% 60%, 0% 50%, 42% 40%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .countdown .ornament__star { animation: lake-star-twinkle 3.4s ease-in-out infinite; }
+}
+.lake-form select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.8rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23624952' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1rem;
+}
+
+/* Mobile alignment and seamless hero transition. */
+@media (max-width: 700px) {
+  .countdown { margin-top: -1px; }
+  .story__intro { margin-bottom: 6.5rem; }
+  .program__timeline li { grid-template-columns: 3.5rem 1fr; column-gap: .5rem; min-height: 5.25rem; }
+  .program__timeline li:not(:last-child)::before { left: 1.75rem; top: 2.9rem; height: calc(100% - 3.4rem); }
+  .program__timeline .program__asset, .program__timeline .program__icon { justify-self: center; }
+}
